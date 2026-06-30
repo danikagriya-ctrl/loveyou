@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Love Code - Cyber Romantic Matrix</title>
+    <!-- Google Fonts: Outfit & Space Mono for matrix cyber aesthetic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Outfit:wght@300;400;600;800&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=11">
+</head>
+
+<body>
+    <!-- Scanline & Vignette Effect Overlays for Retro-Cyber Aesthetic -->
+    <div class="scanlines"></div>
+    <div class="vignette"></div>
+
+    <!-- Main Canvas for Matrix Rain -->
+    <canvas id="matrixCanvas"></canvas>
+
+    <!-- Dedicated Canvas for Classic Beating Heart (index1.html) -->
+    <canvas id="pinkboard" class="hidden"></canvas>
+
+    <!-- Heart Center Cursive Namebox (index1.html style) -->
+    <div id="heartNamebox" class="namebox hidden">
+        <h1 id="heartTitle">Danakeli ❤️ Sudharsani</h1>
+        <p id="heartSub" class="message">Side by side, always 💕</p>
+    </div>
+
+    <!-- Start Overlay Card (Autoplay Bypass) -->
+    <div id="startOverlay" class="overlay-container">
+        <div class="glass-card start-card">
+            <div class="heart-pulse-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                        fill="currentColor" />
+                </svg>
+            </div>
+            <h1>Word Love Code</h1>
+            <p>Sebuah kejutan digital kecil untukmu. Harap nyalakan volume suara untuk pengalaman terbaik.</p>
+            <button id="startButton" class="btn-primary">Mulai Cerita</button>
+        </div>
+    </div>
+
+    <!-- Control Center (Floating Toolbar) -->
+    <div id="controlCenter" class="control-center hidden">
+        <div class="control-panel glass-card">
+            <div class="panel-section">
+                <button id="playPauseMusicBtn" class="control-btn" title="Musik Latar" style="display: none;">
+                    <svg id="musicPlayIcon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                    <svg id="musicMuteIcon" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+                <button id="replayBtn" class="control-btn" title="Ulangi Animasi">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                    </svg>
+                </button>
+                <button id="settingsBtn" class="control-btn" title="Kustomisasi Teks">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+            <div id="activeWordDisplay" class="active-word-info">Mempersiapkan...</div>
+        </div>
+    </div>
+
+    <!-- Configuration Modal (Settings) -->
+    <div id="settingsModal" class="overlay-container modal-hidden">
+        <div class="glass-card modal-card">
+            <h2>Kustomisasi Animasi</h2>
+            <div class="form-group">
+                <label for="textInput1">Kata 1 (Default: "You")</label>
+                <input type="text" id="textInput1" value="You" maxlength="15">
+            </div>
+            <div class="form-group">
+                <label for="textInput2">Kata 2 (Default: "Are")</label>
+                <input type="text" id="textInput2" value="Are" maxlength="15">
+            </div>
+            <div class="form-group">
+                <label for="textInput3">Kata 3 (Default: "My")</label>
+                <input type="text" id="textInput3" value="My" maxlength="15">
+            </div>
+            <div class="form-group">
+                <label for="textInput4">Kata 4 (Default: "Love")</label>
+                <input type="text" id="textInput4" value="Love" maxlength="15">
+            </div>
+            <div class="form-group">
+                <label for="speedSlider">Kecepatan Hujan Matrix</label>
+                <div class="slider-container">
+                    <input type="range" id="speedSlider" min="10" max="60" value="30">
+                    <span id="speedVal">Sedang</span>
+                </div>
+            </div>
+            <div class="form-group" style="display: none;">
+                <label for="musicSelect">Lagu Latar</label>
+                <select id="musicSelect">
+                    <option value="none" selected>Tanpa Musik</option>
+                    <option value="synthesizer">Synthesizer Piano Elektrik (Rekomendasi - Offline)</option>
+                    <option value="romantic-piano">Romantic Piano Melody (Online Link)</option>
+                    <option value="lofi-love">Lofi Chill Love Beats (Online Link)</option>
+                </select>
+            </div>
+            <div class="modal-buttons">
+                <button id="saveSettingsBtn" class="btn-primary">Simpan & Terapkan</button>
+                <button id="closeSettingsBtn" class="btn-secondary">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Audio Source (Fallback urls for romantic music) -->
+    <audio id="bgAudio" loop preload="auto"></audio>
+
+    <script src="script.js?v=11"></script>
+</body>
+
+</html>
